@@ -1,0 +1,67 @@
+{% assign collection = collections[section.settings.collection] %}
+
+<section class="section section--featured">
+  <div class="section__header">
+    <p class="eyebrow">{{ section.settings.kicker }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <a href="{{ collection.url | default: routes.collections_url }}" class="text-link">View all</a>
+  </div>
+
+  <div class="product-grid">
+    {% if collection != blank and collection.products_count > 0 %}
+      {% for product in collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for index in (1..4) %}
+        <article class="product-card product-card--placeholder">
+          <div class="product-card__image placeholder-pulse"></div>
+          <div class="product-card__body">
+            <span class="product-card__badge">Organic</span>
+            <h3>{{ 'Dalify staple ' | append: index }}</h3>
+            <p>Ready for your Shopify products.</p>
+          </div>
+        </article>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our most loved farm-fresh staples"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

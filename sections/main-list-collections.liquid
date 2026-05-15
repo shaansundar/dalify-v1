@@ -1,0 +1,34 @@
+<section class="section collection-list">
+  <div class="section__header">
+    <p class="eyebrow">Shop</p>
+    <h1>All collections</h1>
+  </div>
+
+  <div class="product-grid">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' %}
+        <article class="product-card">
+          <a href="{{ collection.url }}" class="product-card__image-link">
+            {% if collection.featured_image %}
+              {{ collection.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', class: 'product-card__image', alt: collection.title }}
+            {% else %}
+              <div class="product-card__image placeholder-pulse"></div>
+            {% endif %}
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__badge">{{ collection.products_count }} products</span>
+            <h3><a href="{{ collection.url }}">{{ collection.title }}</a></h3>
+          </div>
+        </article>
+      {% endunless %}
+    {% else %}
+      <p>Create your first collection in Shopify admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list"
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<section class="section cart-page">
+  <div class="section__header">
+    <p class="eyebrow">Checkout</p>
+    <h1>Your cart</h1>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" novalidate>
+      <div class="cart-items">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <a href="{{ item.url }}" class="cart-item__media">
+              {% if item.image %}
+                {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+              {% endif %}
+            </a>
+            <div>
+              <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+              <p>{{ item.variant.title }}</p>
+              <label for="Quantity-{{ item.index | plus: 1 }}">Quantity</label>
+              <input id="Quantity-{{ item.index | plus: 1 }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+            </div>
+            <strong>{{ item.final_line_price | money }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-summary">
+        <span>Subtotal</span>
+        <strong>{{ cart.total_price | money }}</strong>
+        <p>Taxes and shipping calculated at checkout.</p>
+        <div class="cart-summary__actions">
+          <button class="button button--ghost" type="submit" name="update">Update cart</button>
+          <button class="button button--primary" type="submit" name="checkout">Checkout</button>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <div class="empty-state">
+      <h2>Your pantry basket is empty.</h2>
+      <a class="button button--primary" href="{{ routes.collections_url }}">Start shopping</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

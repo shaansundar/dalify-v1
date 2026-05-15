@@ -1,0 +1,44 @@
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      <span class="brand__mark">D</span>
+      <span class="brand__text">{{ shop.name | default: 'Dalify' }}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="MainNav" data-nav-toggle>
+      <span class="nav-toggle__line"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="MainNav" data-nav>
+      {% if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 %}
+        {% for link in linklists[section.settings.menu].links %}
+          <a href="{{ link.url }}" class="site-nav__link">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}" class="site-nav__link">Home</a>
+        <a href="{{ routes.collections_url }}" class="site-nav__link">Shop</a>
+        <a href="{{ routes.cart_url }}" class="site-nav__link">Cart</a>
+      {% endif %}
+    </nav>
+
+    <a class="cart-link" href="{{ routes.cart_url }}" aria-label="Cart">
+      <span>Cart</span>
+      <span class="cart-link__count">{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

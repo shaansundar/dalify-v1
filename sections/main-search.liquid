@@ -1,0 +1,46 @@
+<section class="section search-page">
+  <div class="section__header">
+    <p class="eyebrow">Search</p>
+    <h1>Find pantry staples</h1>
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search dal, rice, millets">
+    <button class="button button--primary" type="submit">Search</button>
+  </form>
+
+  {% if search.performed %}
+    <div class="search-page__results">
+      {% paginate search.results by 12 %}
+        <div class="product-grid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item %}
+            {% else %}
+              <article class="product-card">
+                <div class="product-card__body">
+                  <span class="product-card__badge">{{ item.object_type }}</span>
+                  <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                </div>
+              </article>
+            {% endif %}
+          {% else %}
+            <p>No results found.</p>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" role="navigation" aria-label="Pagination">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{% assign selected_variant = product.selected_or_first_available_variant %}
+
+<div class="price">
+  {% if product.compare_at_price > product.price %}
+    <span class="price__sale">{{ product.price | money }}</span>
+    <s class="price__compare">{{ product.compare_at_price | money }}</s>
+  {% else %}
+    <span>{{ selected_variant.price | money }}</span>
+  {% endif %}
+</div>

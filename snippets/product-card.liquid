@@ -1,0 +1,15 @@
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__image-link" aria-label="{{ product.title | escape }}">
+    {% if product.featured_media %}
+      {% assign card_alt = product.featured_media.alt | default: product.title %}
+      {{ product.featured_media | image_url: width: 720 | image_tag: loading: 'lazy', class: 'product-card__image', alt: card_alt }}
+    {% else %}
+      <div class="product-card__image placeholder-pulse"></div>
+    {% endif %}
+  </a>
+  <div class="product-card__body">
+    <span class="product-card__badge">Organic</span>
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+  </div>
+</article>

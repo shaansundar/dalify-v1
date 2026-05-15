@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "featured-products",
+        "products_to_show": 8
+      }
+    },
+    "value_props": {
+      "type": "value-props"
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "value_props"
+  ]
+}

@@ -1,0 +1,52 @@
+<section class="section product-page">
+  <div class="product-page__media">
+    {% if product.featured_media %}
+      {% assign featured_alt = product.featured_media.alt | default: product.title %}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'eager', class: 'product-page__image', alt: featured_alt }}
+    {% else %}
+      <div class="product-page__placeholder placeholder-pulse"></div>
+    {% endif %}
+  </div>
+
+  <div class="product-page__details">
+    <p class="eyebrow">Dalify pantry</p>
+    <h1>{{ product.title }}</h1>
+    {% render 'price', product: product %}
+
+    {% if product.description != blank %}
+      <div class="rte product-page__description">{{ product.description }}</div>
+    {% endif %}
+
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label for="ProductVariant">Choose option</label>
+        <select id="ProductVariant" name="id">
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              {% unless variant.available %}disabled{% endunless %}
+              {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+            >
+              {{ variant.title }}{% unless variant.available %} - Sold out{% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+
+      <label for="Quantity">Quantity</label>
+      <input id="Quantity" type="number" name="quantity" value="1" min="1">
+
+      <button class="button button--primary" type="submit" {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+      </button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product"
+}
+{% endschema %}

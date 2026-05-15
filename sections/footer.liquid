@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        <span class="brand__mark">D</span>
+        <span class="brand__text">{{ shop.name | default: 'Dalify' }}</span>
+      </a>
+      <p>{{ section.settings.text }}</p>
+    </div>
+
+    <nav class="site-footer__links" aria-label="Footer">
+      {% if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 %}
+        {% for link in linklists[section.settings.menu].links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.search_url }}">Search</a>
+        <a href="{{ routes.cart_url }}">Cart</a>
+        <a href="{{ routes.root_url }}">Home</a>
+      {% endif %}
+    </nav>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Organic pulses and grains delivered throughout India."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

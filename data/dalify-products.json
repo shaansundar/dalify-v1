@@ -1,0 +1,186 @@
+[
+  {
+    "title": "High Protein Chilla Mix",
+    "handle": "high-protein-chilla-mix",
+    "type": "Mixes",
+    "weight": "500g",
+    "price": "285.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products"]
+  },
+  {
+    "title": "High Protein Aatta Mix",
+    "handle": "high-protein-aatta-mix",
+    "type": "Mixes",
+    "weight": "500g",
+    "price": "245.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products"]
+  },
+  {
+    "title": "Basmati Rice AXXXXL",
+    "handle": "basmati-rice-axxxxl",
+    "type": "Grains",
+    "weight": "1kg",
+    "price": "190.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Grains"]
+  },
+  {
+    "title": "Dhaba Wali Dal (Peeli Dal)",
+    "handle": "dhaba-wali-dal-peeli-dal",
+    "type": "Pulses",
+    "weight": "500g",
+    "price": "80.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Pulses"]
+  },
+  {
+    "title": "Black Moong Dal",
+    "handle": "black-moong-dal",
+    "type": "Pulses",
+    "weight": "1kg",
+    "price": "310.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Pulses"]
+  },
+  {
+    "title": "Green Pea Dal",
+    "handle": "green-pea-dal",
+    "type": "Pulses",
+    "weight": "500g",
+    "price": "85.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Pulses"]
+  },
+  {
+    "title": "Red Wheat Flour",
+    "handle": "red-wheat-flour",
+    "type": "Grains",
+    "weight": "1kg",
+    "price": "180.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Grains"]
+  },
+  {
+    "title": "Red Wheat Dalia",
+    "handle": "red-wheat-dalia",
+    "type": "Grains",
+    "weight": "500g",
+    "price": "100.00",
+    "status": "ACTIVE",
+    "collections": ["Dalify Catalog", "Featured Products", "Grains"]
+  },
+  {
+    "title": "Quinoa",
+    "handle": "quinoa",
+    "type": "Regional Highlights",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights"]
+  },
+  {
+    "title": "Yellow Moong Dal",
+    "handle": "yellow-moong-dal",
+    "type": "Pulses",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights", "Pulses"]
+  },
+  {
+    "title": "Green Moong Dal",
+    "handle": "green-moong-dal",
+    "type": "Pulses",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights", "Pulses"]
+  },
+  {
+    "title": "Tuar Dal",
+    "handle": "tuar-dal",
+    "type": "Pulses",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights", "Pulses"]
+  },
+  {
+    "title": "Channa Dal",
+    "handle": "channa-dal",
+    "type": "Pulses",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights", "Pulses"]
+  },
+  {
+    "title": "Urad Dal",
+    "handle": "urad-dal",
+    "type": "Pulses",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Regional Highlights", "Pulses"]
+  },
+  {
+    "title": "Haldi",
+    "handle": "haldi",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Dhaniya Powder",
+    "handle": "dhaniya-powder",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Red Chilli Powder",
+    "handle": "red-chilli-powder",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Kashmiri Red Chilli Powder",
+    "handle": "kashmiri-red-chilli-powder",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Jeera",
+    "handle": "jeera",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Rai",
+    "handle": "rai",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Ajwain",
+    "handle": "ajwain",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Sauf",
+    "handle": "sauf",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Methi Dana",
+    "handle": "methi-dana",
+    "type": "Spices",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  },
+  {
+    "title": "Home Made Pickles",
+    "handle": "home-made-pickles",
+    "type": "Pickles",
+    "status": "DRAFT",
+    "collections": ["Dalify Catalog", "Spices"]
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Dalify Minimal",
+    "theme_version": "1.0.0",
+    "theme_author": "Dalify",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Dalify Minimal keeps configuration light. Use Shopify products, collections, menus, and pages for most content."
+      }
+    ]
+  }
+]
